@@ -1,6 +1,6 @@
 # corpo novo (brazos, mans, pernas, casacas) sobre a figura VX; vai antes de contorno.py
 def corpo(v):
-    js=open('/home/claude/tools/corpo.js').read()
+    js=open('/home/claude/tools/corpo.js').read()+open('/home/claude/tools/obxectos.js').read()
     def r(a,b,n=1):
         nonlocal v
         assert v.count(a)>=1,'MISS '+a[:80];v=v.replace(a,b) if n==0 else v.replace(a,b,n)

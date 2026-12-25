@@ -17,9 +17,12 @@ _o="const st={walking:moving,ph:moving?ph:0,face:f,act:null,actT:0};F._sing=fals
 s=s.replace(_o,"const st={walking:moving,ph:moving?ph:0,face:f,act:null,actT:0,pose,xesto:o.xesto};F._sing=false;")
 _o="'perfil',{walking:false,ph:0,face:1,act:null,actT:0})}";assert _o in s
 s=s.replace(_o,"'perfil',{walking:false,ph:0,face:1,act:null,actT:0,pose:'fallen'})}")
-# arma e farol á altura das mans
-for _o,_n in [("ctx.moveTo(x+f*.2*u,y-3.9*u);ctx.lineTo(x+f*1.7*u,y-4.0*u)","ctx.moveTo(x+f*.3*u,y-4.12*u);ctx.lineTo(x+f*1.95*u,y-4.3*u)"),("y-2.6*u,1.1*u","y-2.85*u,1.1*u"),("y-2.9*u,.4*u,.55*u","y-3.15*u,.4*u,.55*u"),("y-2.82*u,.26*u","y-3.07*u,.26*u")]:
-    assert _o in s,_o;s=s.replace(_o,_n)
+# obxecto na man
+_o=" F.made=!['regidora','tecnico'].includes(id)";assert _o in s
+s=s.replace(_o," F.obx=o.obx!==undefined?o.obx:(window.naMan?naMan(id,o.pose,bgNow):null);\n"+_o,1)
+i0=s.index("if(pose==='aim'){ctx.strokeStyle='#5a3a1e'");i1=s.index(" ctx.restore()}",i0)
+s=s[:i0]+"}\n"+s[i1:]
+# (antes) arma e farol
 # quen fala xesticula en vez de dar choutos
 _o="GY+(c[4]||0)-(sp?Math.abs(Math.sin(T*6))*4:0),c[0],{f:c[2]||1,pose:c[3],";assert _o in s
 s=s.replace(_o,"GY+(c[4]||0),c[0],{f:c[2]||1,pose:c[3]||(sp?'sing':undefined),")

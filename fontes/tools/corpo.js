@@ -34,7 +34,7 @@ function man(at,ang,col,u,s,pose,dirt){const D=MANS[pose]||MANS.relax,L=ton(col,
 function brazo(F,I,S,E,W,u,Bs,o){const P=I.P,C=I.C,dk=o.dark?-.16:0,t=c=>dk?shade(c,dk):c,k=u*Bs,skin=t(F.skin),som=o.dark?0:u,b=[[.47,.95,.25,1],[.57,.95,.35,1]];
  const dir=Math.atan2(W[1]-E[1],W[0]-E[0])-Math.PI/2,nu=I.slv===F.skin,curta=P.shirt&&P.shirt.corta&&!C;
  const pel=()=>{tubo([S,E,W],[[0,.38],[.16,.4],[.38,.33],[.52,.28],[.64,.31],[.92,.2],[1,.19]],k,skin,{somb:som,fin:0});if(I.dirt){g.save();g.globalAlpha=.3;tubo([lp(E,W,.15),lp(E,W,.5),lp(E,W,.85)],[[0,.1],[.5,.18],[1,.08]],k,'#6a5030',{lw:.01});g.restore()}};
- const maoz=()=>man(W,dir+(o.mu||0),skin,u*1.06,o.s||1,o.man,I.dirt);
+ const maoz=()=>{if(o.ob)obxecto(o.ob,W,dir,u);man(W,dir+(o.mu||0),skin,u*1.06,o.s||1,o.man,I.dirt)};
  if(nu){pel();maoz();return}
  const col=t(I.slv);
  if(curta){pel();maoz();tubo([S,lp(S,E,.34),lp(S,E,.66)],[[0,.42],[.4,.47],[1,.46]],k,col,{fin:.2,ini:2});return}
@@ -77,17 +77,18 @@ function xesto(F,st){const tt=typeof T==='number'?T:0,sd=hsh(raiz(F.id||F.role||
  const quieto=ex==='pena'?'mans':ex==='rabia'?'cadeira':ex==='medo'?'medo':(F.p.dress&&!F.p.robe)?['mans','mans','repouso','cadeira'][sd%4]:F.p.robe?(sd%3?'mans':'repouso'):['repouso','repouso','cadeira','repouso','mans'][sd%5];
  if(ps==='sing'){const L=XC[ex]||XC[''],q=(tt+sd%7)/3.6,i=Math.floor(q),f=Math.min(1,(q-i)*3.6/.8);A=XE[L[(i+sd+L.length*9-1)%L.length]];B=XE[L[(i+sd)%L.length]];t=f*f*(3-2*f);if(st.actT<.34&&st.act==='sing'){A=XE[quieto];t=Math.min(1,st.actT*3)}}
  else B=XE[{plead:'suplica',bow:'reverencia',aim:'arma',lamp:'farol',fallen:'caido'}[ps]||(st.xesto)||quieto]||XE.repouso;
- A=A||B;const r=Math.sin(tt*1.25+sd%6)*.022,c=ps==='sing'?Math.sin(tt*2.1+sd)*.05:0,m=(a,b,s)=>{const o=mixX(a,b,t);o[0]+=r+c*s;o[1]+=r*1.4+c*1.3*s;return o};
- return suave(F.id||F.role,{n:m(A.n,B.n,1),f:m(A.f,B.f,-1),F:[m(A.F[0],B.F[0],1),m(A.F[1],B.F[1],-1)]})}
+ A=A||B;const O=F.obx&&!st.xesto?OB[F.obx]:null,cant=ps==='sing';OBS=cant?1:0;if(O&&ps!=='aim'&&ps!=='lamp'&&O.r){const h=SX[cant?O.c:O.r],q=XE.repouso,fa=cant?0:1;const N={n:[...h[0],0,'punho'],f:O.f?[...O.f,.1,O.fo?'punho':'plana']:null,F:[[...h[1],0,'punho'],O.F2?[...O.F2,.1,O.fo?'punho':'plana']:null]};const u_=x=>({n:N.n,f:N.f||(fa?q.f:x.f),F:[N.F[0],N.F[1]||(fa?q.F[1]:x.F[1])]});A=u_(A);B=u_(B)}
+ const r=Math.sin(tt*1.25+sd%6)*.022,c=ps==='sing'?Math.sin(tt*2.1+sd)*.05:0,m=(a,b,s)=>{const o=mixX(a,b,t);o[0]+=r+c*s;o[1]+=r*1.4+c*1.3*s;return o};
+ const X=suave(F.id||F.role,{n:m(A.n,B.n,1),f:m(A.f,B.f,-1),F:[m(A.F[0],B.F[0],1),m(A.F[1],B.F[1],-1)]});return O?Object.assign({},X,{ob:F.obx,fo:O.fo,f2:!!O.f}):X}
 /* paso suave dun xesto ao seguinte: cada personaxe lembra onde tiña os brazos no fotograma anterior */
 const _xs={};function suave(id,X){const t=performance.now(),o=_xs[id],d=o?(t-o.t)/1000:9;if(o&&d<.002)return o.X;let R=X;if(d<.3){const k=1-Math.exp(-7*d),e=(a,b)=>[0,1,2,3].map(i=>a[i]+(b[i]-a[i])*k).concat(Math.abs(b[1]-a[1])>.5?a[4]:b[4]);R={n:e(o.X.n,X.n),f:e(o.X.f,X.f),F:[e(o.X.F[0],X.F[0]),e(o.X.F[1],X.F[1])]}}_xs[id]={t,X:R};return R}
 const L1=.9,L2=.8;
 function brazoPerfil(F,I,sh,u,Bs,near,walking,ph,tA,X){let x=near?X.n:X.f;const q=ph+(near?Math.PI:0);
- if(walking){const s=Math.sin(q);x=[.42*s-.03,.38+.3*Math.max(0,Math.sin(q-.35))+.06*s,1,.12*Math.sin(q-.8),'relax']}
+ if(walking&&(near?X.ob:X.f2)){x=[...x];x[0]+=.05*Math.sin(q*2);x[1]+=.04*Math.sin(q*2+.6)}else if(walking){const s=Math.sin(q);x=[.42*s-.03,.38+.3*Math.max(0,Math.sin(q-.35))+.06*s,1,.12*Math.sin(q-.8),'relax']}
  const a=x[0]-tA,b=a+x[1],S=near?sh:[sh[0]+.1*u,sh[1]+.02*u],E=[S[0]+Math.sin(a)*L1*u,S[1]+Math.cos(a)*L1*u],W=[E[0]+Math.sin(b)*L2*u*x[2],E[1]+Math.cos(b)*L2*u*x[2]];
- brazo(F,I,S,E,W,u,Bs,{dark:!near,mu:-x[3],man:x[4],s:1,ch:-.04})}
+ brazo(F,I,S,E,W,u,Bs,{dark:!near,mu:-x[3],man:x[4],s:1,ch:-.04,ob:near?X.ob:X.fo})}
 function brazoFronte(F,I,S,sd,u,Bs,X){const x=X.F[sd>0?0:1],a=x[0],b=x[1],E=[S[0]+sd*Math.sin(a)*L1*u,S[1]+Math.cos(a)*L1*u],W=[E[0]+sd*Math.sin(b)*L2*u*x[2],E[1]+Math.cos(b)*L2*u*x[2]];
- brazo(F,I,S,E,W,u,Bs,{dark:sd<0,mu:-sd*x[3],man:x[4],s:b<-.4?sd:-sd,ch:sd*.02,chs:sd});if(I.C&&I.C.t==='militar'&&sd<0)charreteira(S[0]-.02*u,S[1]-.15*u,.3*u,-1)}
+ brazo(F,I,S,E,W,u,Bs,{dark:sd<0,mu:-sd*x[3],man:x[4],s:b<-.4?sd:-sd,ch:sd*.02,chs:sd,ob:sd>0?X.ob:X.fo});if(I.C&&I.C.t==='militar'&&sd<0)charreteira(S[0]-.02*u,S[1]-.15*u,.3*u,-1)}
 /* ---- pernas ---- */
 const PER={calza:[[0,.8],[.2,.74],[.5,.5],[.62,.49],[.8,.42],[1,.36]],pel:[[0,.62],[.3,.56],[.5,.4],[.64,.42],[.92,.26],[1,.25]]};
 function bota(F,k,a,u,Bl,c,alta,W0){const A=lp(k,a,alta?.06:.6),M=lp(A,a,.5);tubo([A,M,lp(k,a,.97)],alta?[[0,.56],[.35,.52],[1,.42]]:[[0,.46],[1,.42]],u*Bl,c,{cap:.12,ini:0,fin:0});if(alta)anel(k,a,.03,.17,.585,u*Bl,shade(hexa(c),lum(hexa(c))<45?.12:.14))}

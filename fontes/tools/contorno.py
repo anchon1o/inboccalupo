@@ -12,7 +12,7 @@ function ton(f,k=.44){if(typeof f!=='string')return'rgba(60,34,40,.4)';const q=f
     r("g.lineWidth=(o.lw||1)*OW;g.strokeStyle=o.lc||OL;","const pel=fill===_sk;g.lineWidth=(o.lw||1)*OW*(pel?.56:.42);g.strokeStyle=o.lc||ton(fill,pel?.42:.3);")
     r("g.fillStyle=OL;for(const[x,y,r]of L){g.beginPath();g.arc(x,y,r+OW*.55","g.fillStyle=ton(c,.36);for(const[x,y,r]of L){g.beginPath();g.arc(x,y,r+OW*.2")
     r("function drawFig(F,X,GYb,sc,view,st){","function drawFig(F,X,GYb,sc,view,st){_sk=F.skin;")
-    r("return{draw,","return{ton,draw,")
+    r("return{draw,","return{ton,OB,draw,")
     return v
 def decorado(s):
     a="ctx.lineWidth=lw;ctx.strokeStyle=lc;";assert s.count(a)==1
