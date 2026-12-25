@@ -61,4 +61,5 @@ p('cavalleria_lola',{adorno:[fl('#f6f0e6')],earrings:AR});p('otello_otello',{ear
 p('werther_charlotte',{adorno:[fl('#f0a8b8',.42,-.3,.11)]});p('werther_sophie',{pelo:'mono',peite:'trenzas',lazoP:'#e88a3a',tz:{peca:1}});
 p('hoffmann_nicklausse',{coroa:'follas'});p('hoffmann_villano3',{hat:['boina','#3a0a1a','',{pl:'#c0202e'}]});p('hoffmann_amadas',{colar:1,earrings:1});p('hoffmann_amadas1',{tz:{forma:'redonda',ollo:1.22}});p('hoffmann_amadas3',{colar:AR,tz:{lunar:1},lips:'#a0162a'});p('hoffmann_villano2',{tz:{forma:'longa',vello:.8}});
 for(const[i,o,q]of[['butterfly_ciocio','#a81e34','flores'],['butterfly_suzuki','#e2bc5c',0]])if(B[i]&&B[i].p.robe){B[i].p.robe=Object.assign({},B[i].p.robe,{obi:o});if(q)B[i].p.robe.pat=q}
+for(const[i,a,b]of[['aida_radames','#f6f0e0','#e2bc5c'],['norma_pollione','#a01a22','#e2bc5c']])if(B[i]){B[i].p.saia=a;B[i].p.saia2=b;B[i].p.legs={t:'nu',c:B[i].skin}}
 if(miss.length)console.error('personaxes: '+miss.join(' '))})();
