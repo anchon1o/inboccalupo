@@ -1,0 +1,21 @@
+/* pasada estética */
+.prod{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,230,170,.18)}
+.prod::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,236,180,.16) 45%,transparent 60%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.prod:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(40,6,12,.35),inset 0 1px 0 rgba(255,230,170,.25);border-color:#ecc86e}
+.prod:not(:disabled):hover::after{transform:translateX(120%)}
+.prod:not(:disabled):hover .emb{opacity:.62;transform:translateY(-50%) scale(1.06) rotate(-3deg)}
+.emb{transition:opacity .2s,transform .25s}
+.prod.nova::before{content:"NOVA";position:absolute;top:8px;right:8px;font-size:11px;letter-spacing:.12em;padding:2px 7px;border-radius:20px;background:linear-gradient(#f3d27a,#c08a2a);color:#3a1a06;box-shadow:0 1px 3px rgba(0,0,0,.4);z-index:1}
+.cta{transition:transform .12s ease,filter .15s,box-shadow .15s;box-shadow:0 3px 0 rgba(60,4,14,.55),inset 0 1px 0 rgba(255,220,200,.25)}
+.cta:hover{filter:brightness(1.08)}
+.cta:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(60,4,14,.55)}
+.card{transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(40,10,10,.22)}
+#novidades{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(20,6,10,.6);backdrop-filter:blur(3px);animation:nvIn .3s ease}
+#novidades .nv{max-width:440px;width:calc(100% - 32px);max-height:86vh;overflow:auto;background:linear-gradient(#fbf3e2,#efe0c2);color:#3a1a12;border:2px solid #c9a14a;border-radius:14px;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.5);font-family:Georgia,serif}
+#novidades h2{margin:0 0 4px;font-family:Federo,Georgia,serif;color:#7a1222;font-size:26px}
+#novidades .v{font-size:13px;color:#8a6a3a;margin-bottom:10px}
+#novidades ul{padding-left:18px;margin:8px 0 14px}#novidades li{margin:5px 0;line-height:1.35}
+#novidades .cta{width:100%}
+@keyframes nvIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.prod,.prod::after,.cta,.card,.emb{transition:none}}
