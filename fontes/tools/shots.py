@@ -12,7 +12,7 @@ steps=[('start',"showStart()"),('home',"showHome()"),('opmenu',"setOpera('aida')
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.add_init_script("localStorage.setItem('ibl_nv','2026.12.25.5')");pg.goto('file:///home/claude/out/index.html');pg.wait_for_timeout(1200)
+    pg.add_init_script("localStorage.setItem('ibl_nv','2026.12.26.1')");pg.goto('file:///home/claude/out/index.html');pg.wait_for_timeout(1200)
     for n,js in steps:
         try:pg.evaluate(js)
         except Exception as e:print(n,'ERR',str(e)[:200])
