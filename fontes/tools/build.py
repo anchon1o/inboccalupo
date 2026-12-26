@@ -35,6 +35,7 @@ _r("if(g.mid)Music.cue(g.mid,g.off-lead)}","if(g.mid)Music.cue(g.mid,g.off-lead,
 _r("return{update(dt){if(fin)return;t+=dt;jt-=dt;fl=fl.map","return{update(dt){if(fin)return;t+=dt;if(g.part)t=musSincro(t,g.off-lead);jt-=dt;fl=fl.map")
 _r("if(t>end){fin=true;const acc=score/notes.length;","if(t>end){fin=true;if(g.part)Music.nivel(.5);const acc=score/notes.length;")
 _r("if(e.on)open[key]={t:time,n:e.n,v:e.v,ch:e.ch,pg:prog[e.ch]||0};else if(open[key]){const o=open[key];notes.push([o.t,Math.max(.05,time-o.t),o.n,o.v,o.ch,o.pg]);delete open[key]}","if(e.on)(open[key]=open[key]||[]).push({t:time,n:e.n,v:e.v,ch:e.ch,pg:prog[e.ch]||0});else if(open[key]&&open[key].length){const o=open[key].shift();notes.push([o.t,Math.max(.05,time-o.t),o.n,o.v,o.ch,o.pg])}")
+_r("useOffer(sc);cur=E(","useOffer(sc);if(/sing|rhythm/.test(sc.game.t)&&!sc.game.mid&&Music.actual())Music.stop();cur=E(")
 # (antes) arma e farol
 # quen fala xesticula en vez de dar choutos
 _o="GY+(c[4]||0)-(sp?Math.abs(Math.sin(T*6))*4:0),c[0],{f:c[2]||1,pose:c[3],";assert _o in s

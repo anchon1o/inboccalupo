@@ -21,5 +21,5 @@ with sync_playwright() as p:
         f='/home/claude/tools/musica_niveis.json'
         try:v=json.load(open(f))
         except Exception:v={}
-        json.dump({r[0]:round(min(2.4,max(.6,v.get(r[0],1)*10**((-23-r[2])/20))),2) for r in RR},open(f,'w'))
+        json.dump({r[0]:round(min(4.5,max(.6,v.get(r[0],1)*10**((-23-r[2])/20))),2) for r in RR},open(f,'w'))
     print('ERR',er);b.close()

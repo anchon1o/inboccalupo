@@ -9,6 +9,8 @@ zf_bow_t:'zf_marcha',zf_bow_p:'zf_papagena',zf_bow_g:'zf_vogel',zf_bow_r:'zf_mar
 cm_bow_c:'cm_cuadrilla',cm_bow_j:'cm_cuadrilla',cm_bow_e:'cm_toreador',cm_bow_m:'cm_cuadrilla',
 rg_cuarteto:'rg_cuarteto',rg_madd:'rg_cuarteto',rg_saco:'rg_donna',rg_bow_r:'rg_donna',rg_bow_g:'rg_donna',rg_bow_d:'rg_donna',
 bb_alonso:'bb_alonso',fs_morte:'fs_soldados'});
+for(const i of'b w i m h f v'.split(' '))MUSIC_CUES['vq_bow_'+i]='vq_cabalgata';for(const i of'd e b f x m p'.split(' '))MUSIC_CUES['di_bow_'+i]='di_lamento';for(const i of'n z l s p'.split(' '))MUSIC_CUES['pp_bow_'+i]='pp_fond';
+Object.assign(MUSIC_CUES,{di_adeus:'di_adeus',di_adeus_d:'di_adeus',di_wings:'di_lamento',vq_ira:'vq_cabalgata',vq_refuxio:'vq_cabalgata',pp_xefe:'pp_preludio',pp_so:'pp_fond'});
 {const F={fr:'fr_pourmoname',tr:'tr_yunque',ai:'ai_triunfo',hf:'hf_barcarola',bb:'bb_obertura',fs:'fs_soldados',fm:'fm_chacun',nb:'nb_vapensiero',nr:'nr_casta',rj:'rj_mab',el:'el_furtiva'};
 Object.keys(SC).forEach(i=>{const m=/^([a-z]+)_bow/.exec(i);if(m&&F[m[1]]&&!MUSIC_CUES[i])MUSIC_CUES[i]=F[m[1]]})}
 const MUSB={};Object.keys(MUS).forEach(k=>{const p=k.split('_')[0];(MUSB[p]=MUSB[p]||[]).push(k)});

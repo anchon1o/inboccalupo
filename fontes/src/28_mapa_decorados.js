@@ -43,6 +43,10 @@ x('hf','tourterelle duo miracle antonia_fin frantz','burgues',{wall:'#5a7084',nt
 x('dg','cena','renac',{wall:'#7a1e2c',nt:1});x('dg','nonmidir','renac',{wall:'#5a3a5a',nt:1});x('cm','cartas jedis duelo micaela','serra',{v:'fardos',eve:.92,lx:240});
 x('rg','parmi cortigiani tutte vendetta','renac',{wall:'#8a3a34'});x('rg','tormenta saco','vila',{terra:'it',eve:.95,storm:1});x('bl','morro eritu sorteo','burgues',{wall:'#7a3a3a',ret:8});x('bl','orrido duo velo','cemiterio',{v:'patibulo',eve:1});
 x('el','furtiva','vila',{terra:'eu',eve:.8});
+x('vq','auga hunding schwert sippe winter lenz','hunding');x('vq','nothung','hunding');x('vq','tormenta cabalgata refuxio wunder ira wares lebwohl lume lume_b','cume');x('vq','hojotoho fricka monologo anuncio duelo duelo_si fricka_w anuncio_s duelo_h duelo_w duelo_b','cume',{paso:1});
+for(const i of'b w i m h f v'.split(' '))X['vq_bow_'+i]=['cume',{}];for(const i of'd e b f x m p'.split(' '))X['di_bow_'+i]=['cartago',{}];for(const i of'n z l s p'.split(' '))X['pp_bow_'+i]=['ceilan',{}];
+x('di','shake ah fear eneas1 pursue adeus lamento wings','cartago');x('di','wayward hoho plan eco','covabruxa');x('di','thanks xabaril','bosque',{v:'fonte',eve:.15});x('di','xabaril_d haste stay stay_e','bosque',{v:'fonte',eve:.55,storm:1});
+x('pp','greve xefe fond veo entendre brahma garda autrefois chanson coeur sacrilexio rabia orage suplica colar soleil incendio fuxida fuxida_l so','ceilan');
 const OPP={tosca:'a1'};for(const op in OPX)for(const a of OPX[op].acts)for(const q of a.scenes)if(q&&q.id&&!OPP[op])OPP[op]=q.id.split('_')[0];
 const place=(id,s)=>{const w=id.split('_'),p=w[0]==='sx'?(OPP[w[1]]||'sx'):w[0],e=X[id]||X[id.replace(/_[a-z]$/,'')];if(e)return e;
  switch(s.bg){case'salon':return S[p]||['rococo',{wall:s.wall}];case'village':return V[p]||['vila',{terra:'it'}];case'night':return['vila',{terra:(V[p]&&V[p][1].terra)||'it',eve:.97}];
@@ -51,7 +55,7 @@ const place=(id,s)=>{const w=id.split('_'),p=w[0]==='sx'?(OPP[w[1]]||'sx'):w[0],
 /* as escenas de saúdo usan o mesmo decorado ca a primeira da ópera nese fondo */
 for(const id in SC){const s=SC[id];if(!s.set||!s.set.bg)continue;const d=place(id,s.set);if(!d)continue;s.set=Object.assign({},s.set,{vis:d[0],vo:d[1]})}
 for(const t of['a1','a2','a3'])void t;
-const DENTRO={rococo:1,baile:1,gotico:1,renac:1,burgues:1,chines:1,templo:1,rustico:1,carcere:1,deco:1,botica:1,taberna:1,bufarda:1,igrexa:1,farnese:1};
+const DENTRO={rococo:1,baile:1,gotico:1,renac:1,burgues:1,chines:1,templo:1,rustico:1,hunding:1,carcere:1,deco:1,botica:1,taberna:1,bufarda:1,igrexa:1,farnese:1};
 function pinta(nome,cam,o){const s=(typeof scenery!=='undefined'&&scenery&&scenery.bg===nome)?scenery:null;const d=s&&s.vis?[s.vis,s.vo]:place('xx',{bg:nome,wall:o&&o.wall});const f=VIS[d[0]];if(!f)return false;const op=Object.assign({},o,s||{},d[1]);if(d[1].eve===undefined&&s&&s.eve!==undefined)op.eve=s.eve;if(op.nt===undefined&&(op.dim>=.35||op.dark))op.nt=1;
  ctx.save();try{f(cam||0,op);if(VIS._mobles&&(op.bed||op.feast))VIS._mobles(op,cam||0);if(!DENTRO[d[0]]){op.dim=(op.dim||0)*.3;op.dark=(op.dark||0)*.35}ambiente(op)}finally{ctx.restore()}return true}
 const ambiente=DK.ambiente;

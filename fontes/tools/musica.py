@@ -66,6 +66,14 @@ E={
 'fs_soldados':(M+'QmXyY7LN6.mid',0,150,176,[],dict()),
 'fm_chacun':(L+'StraussJJ_DieFledermaus_Ich-lade-gern-mir-Gaeste-ein_Ich-lade-gern-mir-Gaeste-ein.mid',0,100,152,[1],dict(canta={'fm_chacun':(15,19)})),
 'of_caronte':(L+'MonteverdiC_SV318_OTuChInnanziMorte_OTuChInnanziMorte.mid',0,110,100,[1],dict(canta={'of_caronte':(0,20)})),
+# Walküre: a edición orquestral ten dous ventos mal transportados; úsase a de piano e voces, repartida en corda e metal
+'vq_cabalgata':(M+'Qmcca9hy8.mid',14,212,138,[],dict(mel=1,fam={0:'s',1:'b'},ritmo={'vq_cabalgata':(20.5,78,'mel')})),
+'vq_hojotoho':(M+'Qmcca9hy8.mid',296,344,138,[2],dict(fam={0:'s',1:'b'},canta={'vq_hojotoho':(304.5,15)})),
+'di_lamento':(M+'Qmf3MZujc.mid',38,182,112,[0],dict(canta={'di_lamento':(62,29)})),
+'di_adeus':(M+'Qmf3MZujc.mid',0,32,40,[],dict(mel=0)),
+'pp_fond':(M+'QmUVFUd3T.mid',88,176,None,['lina'],dict(lina=(2,118,150,-24),canta={'pp_fond':(118,22)})),
+'pp_fond_z':(M+'QmUVFUd3T.mid',88,176,None,[1],dict(canta={'pp_fond_z':(119.5,22)})),
+'pp_preludio':(M+'Qmb5rboZz.mid',0,120,66,[],dict(mel=19)),
 }
 ENT=None
 def familia(prog,ch,name):
@@ -135,6 +143,12 @@ def fai(key):
     for i,d,n,v,tr,pg,ch in N:
         if not(a-1e-6<=i<b) or tr in X.get('sen',[]):continue
         s=seg(i);e=seg(min(i+d,b+2));TR.setdefault(tr,dict(f=familia(pg,ch,nm.get(tr,'')),n=[]))['n'].append((s,max(4,e-s),n,v));bruto+=1
+    for tr,fm in X.get('fam',{}).items():TR[tr]['f']=fm
+    if 'lina' in X:                        # liña de canto = nota superior desa pista, na súa oitava real; o acompañamento queda enteiro
+        p,la,lb,tt=X['lina'];top={}
+        for i,d,n,v,tr,*_ in N:
+            if tr==p and la<=i<lb and (i not in top or n>top[i][1]):top[i]=(d,n)
+        TR['lina']=dict(f='v',n=[(seg(i),seg(i+d)-seg(i),n+tt,84) for i,(d,n) in sorted(top.items())])
     if voz:
         for v in voz:TR[v]['f']='v'
     # unísonos exactos (mesmo instante e nota) entre acompañantes: queda un, co maior dos dous valores. A voz nunca se toca.
